@@ -1,0 +1,15 @@
+[project]
+name = "InvestTrack-App"
+version = "0.1.0"
+description = "InvestTrack is a stock portfolio tracker and AI-powered investment assistant."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "apscheduler>=3.11.2",
+    "dotenv>=0.9.9",
+    "flask[async]>=3.1.3",
+    "flask-cors>=6.0.2",
+    "google-genai>=1.73.1",
+    "httpx>=0.28.1",
+    "requests>=2.33.1",
+]

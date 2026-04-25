@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestTrack Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/icon48.png') }}">
+</head>
+
+<body class="dark-theme">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <img src="{{ url_for('static', filename='icons/icon128.png') }}" alt="InvestTrack Logo">
+        </div>
+        <span class="brand-name">InvestTrack</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" title="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="watchlist" title="Watchlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span class="nav-label">Watchlist</span>
+        </button>
+        <button class="nav-item" data-tab="alerts" title="Alert Notifications">
+          <div class="icon-rel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span id="alert-badge" class="badge hidden">0</span>
+          </div>
+          <span class="nav-label">Alerts</span>
+        </button>
+        <button class="nav-item" data-tab="assistant" title="AI Assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="nav-label">Assistant</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-tab="settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="input-symbol" placeholder="Search Ticker (e.g. AAPL, RELIANCE)..." autocomplete="off">
+          <button id="btn-add" class="add-btn">Add to Watchlist</button>
+        </div>
+
+        <div class="top-bar-actions">
+          <button id="btn-refresh" class="action-btn" title="Manual Refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Sections -->
+      <div id="panel-dashboard" class="panel active">
+        <div class="dashboard-grid">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Watchlist Items</div>
+              <div class="stat-value" id="stat-watchlist-count">0</div>
+              <div class="stat-meta">Active tickers</div>
+            </div>
+            <div class="stat-card accent">
+              <div class="stat-label">Daily Performance</div>
+              <div class="stat-value" id="stat-daily-perf">--%</div>
+              <div class="stat-meta">Average change</div>
+            </div>
+            <div class="stat-card red">
+              <div class="stat-label">Pending Alerts</div>
+              <div class="stat-value" id="stat-alerts-count">0</div>
+              <div class="stat-meta">Requires attention</div>
+            </div>
+          </div>
+
+          <div class="main-grid">
+            <div class="grid-section">
+              <h3>Priority Watchlist</h3>
+              <ul id="watchlist-dashboard" class="dashboard-list">
+                <!-- Populated via JS -->
+              </ul>
+              <div id="watchlist-empty-dashboard" class="empty-mini">
+                No stocks tracked yet. Use the search bar above.
+              </div>
+            </div>
+            <div class="grid-section">
+              <h3>Recent Alerts</h3>
+              <ul id="alerts-dashboard" class="dashboard-list">
+                <!-- Populated via JS -->
+              </ul>
+              <div id="alerts-empty-dashboard" class="empty-mini">
+                Your notifications will appear here.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-watchlist" class="panel">
+        <div class="panel-header">
+          <h2>Global Watchlist</h2>
+          <p>Manage your tracked assets and price targets.</p>
+        </div>
+        <ul id="watchlist" class="watchlist-full-grid">
+          <!-- Populated via JS -->
+        </ul>
+        <div id="watchlist-empty" class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <p>No tracks active</p>
+          <span>Add symbols to start monitoring prices.</span>
+        </div>
+      </div>
+
+      <div id="panel-alerts" class="panel">
+        <div class="panel-header">
+          <div class="row-between">
+            <div>
+              <h2>Alert Center</h2>
+              <p>Manage active notifications and historical logs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-sections">
+          <section class="alert-view-section">
+            <div class="section-title-row">
+              <h3>Active Notifications</h3>
+              <div class="row-center gap-12">
+                <span id="pending-count-label" class="count-pill">0 New</span>
+                <button id="btn-ack-all" class="btn-ghost">Acknowledge All</button>
+              </div>
+            </div>
+            <ul id="alerts-pending-list" class="alerts-history">
+              <!-- Populated via JS -->
+            </ul>
+            <div id="alerts-pending-empty" class="empty-mini">
+              <p>All caught up!</p>
+              <span>No new alerts to acknowledge.</span>
+            </div>
+          </section>
+
+          <section class="alert-view-section history">
+            <div class="section-title-row">
+              <h3>History Archive</h3>
+              <button id="btn-clear-history" class="btn-ghost">Clear Archive</button>
+            </div>
+            <ul id="alerts-history-list" class="alerts-history">
+              <!-- Populated via JS -->
+            </ul>
+            <div id="alerts-history-empty" class="empty-mini">
+              <span>History is empty.</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="panel-assistant" class="panel">
+
+        <div class="panel-header">
+          <h2>AI Intelligence</h2>
+          <p>Chat with your personal investment agent. Analyze trends, set alerts, and get market insights.</p>
+        </div>
+
+        <div class="chat-container">
+          <div id="chat-history" class="chat-history">
+            <div class="chat-msg ai">
+              <div class="bubble">Hello! I'm your InvestTrack AI. How can I help you today?</div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <input type="text" id="input-chat" placeholder="Ask about volatility, trends, or setting alerts..."
+              autocomplete="off">
+            <button id="btn-send-chat" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="panel-settings" class="panel">
+        <div class="panel-header">
+          <h2>Configuration</h2>
+          <p>Personalize your experience and manage API integration.</p>
+        </div>
+
+        <div class="settings-grid">
+          <!-- API Settings Card -->
+          <div class="settings-card">
+            <div class="card-icon-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.8 8.38 8.38 0 0 1 3.8.9" />
+                <polyline points="16 2 16 8 22 8" />
+                <line x1="12" y1="12" x2="22" y2="2" />
+              </svg>
+              <h3>API Connectivity</h3>
+            </div>
+            <div class="setting-body">
+              <div class="input-ctrl">
+                <label>Finnhub Provider Key</label>
+                <input type="password" id="input-apikey" placeholder="Paste your API key here..."><br><br>
+                <div id="apikey-status" class="status-msg"></div>
+              </div>
+              <div class="setting-actions">
+                <button id="btn-save-apikey" class="btn-primary">Sync Key</button><br><br>
+                <button id="btn-test-api" class="btn-secondary">Run Diagnostics</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Preferences (Stubs) -->
+          <div class="settings-card">
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Overlays & Modals -->
+    <div id="alert-config-overlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Configure Smart Alert</h2>
+          <button id="btn-close-alert-config" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="alert-symbol-tag" id="alert-config-symbol">SYMBOL</div>
+
+          <div id="section-active-rules" class="active-rules-area hidden">
+            <h4 class="modal-subtitle">Active Rules</h4>
+            <ul id="list-active-rules" class="mini-rule-list"></ul>
+            <div class="modal-divider"></div>
+          </div>
+
+          <h4 class="modal-subtitle">Add New Requirement</h4>
+          <div class="input-ctrl">
+            <label>Condition Type</label>
+            <select id="select-alert-type" class="custom-select">
+              <option value="price_level">Target Price ($)</option>
+              <option value="price_change">Target Change (%)</option>
+              <option value="volatility">Volatility Surge</option>
+            </select>
+          </div>
+
+          <div class="input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="input-ctrl">
+              <label>Direction</label>
+              <select id="select-alert-direction" class="custom-select">
+                <option value="up">Going Up / Spike</option>
+                <option value="down">Going Down / Drop</option>
+              </select>
+
+            </div>
+            <div class="input-ctrl">
+              <label>Timeframe</label>
+              <select id="select-alert-window" class="custom-select">
+                <option value="active">Active Now</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+
+            </div>
+          </div>
+
+          <div class="input-ctrl">
+            <label id="label-threshold">Threshold</label>
+            <div class="prefix-input">
+              <span id="alert-unit-symbol">$</span>
+              <input type="number" id="input-alert-threshold" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="status-msg" id="alert-setup-preview"
+            style="background: var(--bg-deep); font-size: 11px; border: 1px dashed var(--border); opacity: 0.8;">
+            Will trigger when price hits level.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-save-alert" class="btn-primary">Add Rule</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
