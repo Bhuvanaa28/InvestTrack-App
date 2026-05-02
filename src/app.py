@@ -161,14 +161,10 @@ async def fetch_sector_finnhub(symbol, api_key, client=None):
         if should_close: await client.aclose()
 
 async def fetch_sector_yahoo(symbol, client=None):
-    # Fallback to Yahoo if Finnhub fails
+    # Fallback to Yahoo if Finnhub fails, using the unblocked search endpoint
     encoded_symbol = urllib.parse.quote(symbol)
-    url = f"https://query1.finance.yahoo.com/v7/finance/quoteSummary/{encoded_symbol}?modules=assetProfile"
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
-        'Accept-Language': 'en-US,en;q=0.9'
-    }
+    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={encoded_symbol}"
+    headers = {'User-Agent': 'Mozilla/5.0'}
     
     should_close = False
     if client is None:
@@ -177,15 +173,12 @@ async def fetch_sector_yahoo(symbol, client=None):
         
     try:
         res = await client.get(url, follow_redirects=True)
-        if res.status_code != 200:
-            # Try v10 as last resort
-            url_v10 = f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{encoded_symbol}?modules=assetProfile"
-            res = await client.get(url_v10, follow_redirects=True)
-            
-        data = res.json()
-        result = data.get('quoteSummary', {}).get('result', [])
-        if result:
-            return result[0].get('assetProfile', {}).get('sector')
+        if res.status_code == 200:
+            data = res.json()
+            quotes = data.get('quotes', [])
+            if quotes:
+                # Return the sector from the first match
+                return quotes[0].get('sector') or "Not Found"
         return "Not Found"
     except Exception:
         return None

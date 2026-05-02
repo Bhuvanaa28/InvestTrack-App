@@ -10,5 +10,7 @@ wheels/
 .venv
 
 .env
-logs.txt
+*log*
 data/
+prefab/
+sandbox/
