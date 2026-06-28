@@ -1,43 +1,48 @@
-# InvestTrack App
+# MCP + Prefab UI
+InvestTrack is a lightweight stock‑watchlist manager powered by a **Multi‑Channel Protocol (MCP)** backend and a **Prefab** UI frontend.
+The agent‑driven workflow automatically:
 
-InvestTrack is a stock portfolio tracker and AI-powered investment assistant. It allows users to manage a global watchlist, set intelligent price and volatility alerts, and get AI-driven insights on their holdings.
-
-## 🚀 Features
-
-- **Global Watchlist**: Track stocks across US, Indian, UK, and other global exchanges with real-time price updates.
-- **AI Assistant**: A Gemini-powered chat interface to analyze your watchlist, set alerts, and answer financial queries.
-- **Smart Alerts**: Set target price levels, volatility surges, or percentage change triggers.
-- **Technical Indicators**: Automatic calculation of MA20 and MA50 for every tracked stock.
-
-## 🛠️ Components
-
-- **Backend**: Python Flask server handling API routes, data persistence, and background tasks.
-- **Frontend**: A sleek, responsive dashboard built with Vanilla CSS and Modern JavaScript.
-- **AI Engine**: Integrated with Google Gemini for sophisticated natural language processing and tool use.
-- **Data Store**: Persistent JSON storage with file locking and schema migration support.
-
-## ⚙️ Setup
-
-1. **Install Dependencies**:
-   ```bash
-   pip install - requirements.txt
-   ```
-2. **Configure Environment**:
-   Create a `.env` file to store the API_KEY:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```
-3. **Run the App**:
-   ```bash
-   python src/app.py
-   ```
-   Open `http://localhost:5000` in your browser.
-
----
-
+1. Adds or removes symbols from watchlist.json.
+2. Calculates key financial metrics (volatility, spike/drop, resistance, support, 20‑day SMA).
+3. Persists the results back to the watchlist.
+4. Updates a live dashboard that shows the current watchlist and the computed metrics.
+<br>
 
 ## Watch the demo here
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/JFrAbM_jvWQ/0.jpg)](https://youtu.be/JFrAbM_jvWQ)
+### Runtime logs present in logs.txt
 
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/tDjRO6x6dg4/0.jpg)](https://youtu.be/tDjRO6x6dg4)
+
+# MCP TOOLS
+## CRUD Operations on watchlist.json
+1. read_watchlist
+2. write_to_watchlist
+3. delete_from_watchlist
+4. create_db
+
+## Technical Indicators
+1. calculate_volatility
+2. calculate_spike_drop
+3. calculate_resistance_support
+4. calculate_20_day_sma
+
+<br>
+
+# PREFAB UI
+
+Dashboard that consists of two tabs Market Results (watchlist table) and Advanced Metrics (metrics table). It shows agent's reasoning as THOUGHT and updates the UI 
+with stock data and the metrics computed via mcp tools.
+
+# Architecture
+
+```
+src/
+├─ mcp_server.py          # MCP server exposing all tools
+├─ AgenticPrefab.py       # Orchestrates the loop, UI updates, and tool calls
+├─ generated_app.py       # Prefab UI template (auto‑generated each iteration)
+└─ sandbox/
+   └─ watchlist.json      # Persistent JSON store (watchlist + historical cache)
+
+```
 ---

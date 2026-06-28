@@ -10,5 +10,5 @@ wheels/
 .venv
 
 .env
-logs.txt
 data/
+prefab/
